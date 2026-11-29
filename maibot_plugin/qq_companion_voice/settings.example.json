@@ -1,0 +1,12 @@
+{
+  "api_key": "<BreezeBlue API key>",
+  "owner_session": "<主人私聊的 session_id>",
+  "owner_qq": "<主人 QQ 号，合成时显示正在说话>",
+  "guidance_scale": 1.5,
+  "moods": {},
+  "voices": {
+    "breeze-tts-2": {
+      "<你在 Breeze 设计的 voice_id>": "伊蕾娜"
+    }
+  }
+}

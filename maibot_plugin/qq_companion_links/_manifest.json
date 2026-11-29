@@ -1,0 +1,33 @@
+{
+  "manifest_version": 2,
+  "id": "local.qq-companion-links",
+  "version": "0.1.0",
+  "name": "伊蕾娜读链接",
+  "description": "读聊天里的链接和小程序卡片（云上直接读，主人私聊里还能借他电脑上的 opencli）",
+  "author": {
+    "name": "qq-companion",
+    "url": "https://github.com/T1vey/qq-digital-life"
+  },
+  "license": "GPL-3.0-or-later",
+  "urls": {
+    "repository": "https://github.com/T1vey/qq-digital-life"
+  },
+  "host_application": {
+    "min_version": "1.4.0",
+    "max_version": "1.4.99"
+  },
+  "sdk": {
+    "min_version": "2.20.0",
+    "max_version": "2.99.99"
+  },
+  "dependencies": [],
+  "capabilities": [
+    
+  ],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": [
+      "zh-CN"
+    ]
+  }
+}

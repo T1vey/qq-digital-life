@@ -1,0 +1,24 @@
+# 密钥和本地配置
+config/local.toml
+.env
+**/settings.json
+**/secrets.json
+health/config.json
+worker/worker.toml
+# 运行数据
+runtime/
+backups/
+**/state.json
+**/interests.json
+*.log
+*.log.*
+*.db
+*.sqlite*
+task_files/
+*.bak*
+# Python / Node
+__pycache__/
+.venv/
+.pytest_cache/
+node_modules/
+worker/dsh-runtime/

@@ -1,0 +1,8 @@
+{
+  "owner_label": "<MaiBot 日志里主人私聊的名字，如 小明的私聊>",
+  "owner_name": "<主人在日志里的昵称>",
+  "bot_name": "伊蕾娜",
+  "container": "qq-digital-life-maibot-1",
+  "gateway_url": "http://127.0.0.1:8787",
+  "token_file": "/opt/qq-digital-life/runtime/secrets/gateway.env"
+}

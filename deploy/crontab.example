@@ -1,0 +1,7 @@
+# 复制到 /etc/cron.d/qq-digital-life（假设仓库在 /opt/qq-digital-life）
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# 每 10 分钟健康检查，出事用她的号私聊你；每天 9 点后发昨天的日报
+*/10 * * * * root cd /opt/qq-digital-life/health && python3 healthcheck.py tick >> health.log 2>&1
+# 每天备份
+10 4 * * * root python3 /opt/qq-digital-life/deploy/backup/make_backup.py >> /var/log/qdl-backup.log 2>&1

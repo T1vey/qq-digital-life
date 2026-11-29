@@ -1,0 +1,141 @@
+# 模型目录模板。scripts/setup.py apply 填入 key 后合并进 MaiBot 的 host/model_catalog.toml（chmod 600）。
+# 单价是 2026-11-28 查的官方价（元 / 百万 token），请自己核对；0 表示没填。
+
+[[api_providers]]
+name = "DeepSeek"
+base_url = "https://api.deepseek.com"
+api_key = "${DEEPSEEK_API_KEY}"
+client_type = "openai"
+auth_type = "bearer"
+max_retry = 3
+timeout = 60
+retry_interval = 3
+
+[[api_providers]]
+name = "Bailian"
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+api_key = "${BAILIAN_API_KEY}"
+client_type = "openai"
+auth_type = "bearer"
+max_retry = 3
+timeout = 60
+retry_interval = 3
+
+# 语音合成（可选）。client_type 由 qq_companion_voice 插件注册，密钥在插件的 settings.json 里。
+[[api_providers]]
+name = "BreezeVoice"
+base_url = "https://api.breeze.blue/v1"
+client_type = "breeze_voice"
+auth_type = "none"
+max_retry = 1
+timeout = 60
+retry_interval = 3
+
+[[models]]
+model_type = "llm"
+model_identifier = "deepseek-flash"
+name = "deepseek-flash-nonthink"
+api_provider = "DeepSeek"
+price_in = 1.0
+cache_price_in = 0.02
+price_out = 4.0
+send_temperature = true
+visual = false
+max_images = 0
+extra_params = { thinking = { type = "disabled" } }
+price_periods = [
+  { start_time = "09:00", end_time = "12:00", price_in = 2.0, price_out = 8.0, cache_price_in = 0.04 },
+  { start_time = "14:00", end_time = "18:00", price_in = 2.0, price_out = 8.0, cache_price_in = 0.04 },
+]
+
+[[models]]
+model_type = "llm"
+model_identifier = "deepseek-flash"
+name = "deepseek-flash-think"
+api_provider = "DeepSeek"
+price_in = 1.0
+cache_price_in = 0.02
+price_out = 4.0
+send_temperature = false
+visual = false
+max_images = 0
+extra_params = { thinking = { type = "enabled" } }
+price_periods = [
+  { start_time = "09:00", end_time = "12:00", price_in = 2.0, price_out = 8.0, cache_price_in = 0.04 },
+  { start_time = "14:00", end_time = "18:00", price_in = 2.0, price_out = 8.0, cache_price_in = 0.04 },
+]
+
+[[models]]
+model_type = "llm"
+model_identifier = "deepseek-flash"
+name = "deepseek-flash-vision"
+api_provider = "DeepSeek"
+price_in = 1.0
+cache_price_in = 0.02
+price_out = 4.0
+send_temperature = true
+visual = true
+max_images = 4
+extra_params = { thinking = { type = "disabled" } }
+price_periods = [
+  { start_time = "09:00", end_time = "12:00", price_in = 2.0, price_out = 8.0, cache_price_in = 0.04 },
+  { start_time = "14:00", end_time = "18:00", price_in = 2.0, price_out = 8.0, cache_price_in = 0.04 },
+]
+
+[[models]]
+model_type = "llm"
+model_identifier = "qwen3.7-flash"
+name = "qwen3.7-flash-nonthink"
+api_provider = "Bailian"
+price_in = 0.0
+price_out = 0.0
+send_temperature = true
+visual = true
+max_images = 4
+extra_params = { enable_thinking = false }
+
+[[models]]
+model_type = "llm"
+model_identifier = "qwen3.7-plus"
+name = "qwen3.7-plus-nonthink"
+api_provider = "Bailian"
+price_in = 0.0
+price_out = 0.0
+send_temperature = true
+visual = false
+max_images = 0
+extra_params = { enable_thinking = false }
+
+[[models]]
+model_type = "embedding"
+model_identifier = "qwen3.7-text-embedding"
+name = "qwen3.7-text-embedding"
+api_provider = "Bailian"
+price_in = 0.0
+price_out = 0.0
+send_temperature = false
+visual = false
+max_images = 0
+
+[[models]]
+model_type = "asr"
+model_identifier = "deepseek-asr"
+name = "deepseek-asr"
+api_provider = "DeepSeek"
+price_in = 0.0
+price_out = 0.0
+
+[[models]]
+model_type = "tts"
+model_identifier = "breeze-tts-2"
+name = "tts-voice"
+api_provider = "BreezeVoice"
+price_in = 0.0
+price_out = 0.0
+extra_params = { voice_id = "${BREEZE_VOICE_ID}" }
+
+[web.services.deepseek]
+adapter = "deepseek"
+base_url = "https://api.deepseek.com"
+api_key = "${DEEPSEEK_API_KEY}"
+timeout = 45.0

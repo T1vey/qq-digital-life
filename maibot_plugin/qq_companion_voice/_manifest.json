@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "id": "local.qq-companion-voice",
+  "version": "0.1.0",
+  "name": "伊蕾娜的声音",
+  "description": "用 Breeze TTS 2 的设计音色给她合成语音；语音回复只在主人私聊里开放",
+  "author": {"name": "qq-companion", "url": "https://github.com/T1vey/qq-digital-life"},
+  "license": "GPL-3.0-or-later",
+  "urls": {"repository": "https://github.com/T1vey/qq-digital-life"},
+  "host_application": {"min_version": "1.4.0", "max_version": "1.4.99"},
+  "sdk": {"min_version": "2.20.0", "max_version": "2.99.99"},
+  "dependencies": [],
+  "llm_providers": [{"client_type": "breeze_voice", "name": "Breeze 语音", "description": "Breeze TTS 2 合成（设计音色，自动挑干声）", "version": "0.1.0"}],
+  "capabilities": ["llm.generate", "api.call"],
+  "i18n": {"default_locale": "zh-CN", "supported_locales": ["zh-CN"]}
+}

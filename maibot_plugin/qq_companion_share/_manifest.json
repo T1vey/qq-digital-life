@@ -1,0 +1,33 @@
+{
+  "manifest_version": 2,
+  "id": "local.qq-companion-share",
+  "version": "0.1.0",
+  "name": "伊蕾娜的分享",
+  "description": "在主人私聊里给他发 B站 视频（小程序卡片）",
+  "author": {
+    "name": "qq-companion",
+    "url": "https://github.com/T1vey/qq-digital-life"
+  },
+  "license": "GPL-3.0-or-later",
+  "urls": {
+    "repository": "https://github.com/T1vey/qq-digital-life"
+  },
+  "host_application": {
+    "min_version": "1.4.0",
+    "max_version": "1.4.99"
+  },
+  "sdk": {
+    "min_version": "2.20.0",
+    "max_version": "2.99.99"
+  },
+  "dependencies": [],
+  "capabilities": [
+    "api.call"
+  ],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": [
+      "zh-CN"
+    ]
+  }
+}

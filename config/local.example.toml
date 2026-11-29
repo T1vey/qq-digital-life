@@ -1,0 +1,25 @@
+# 复制成 config/local.toml 填好（已在 .gitignore 里，别提交）。
+
+[owner]                         # 主人：只有这个 QQ 的私聊能用工具、语音和主动搭话
+qq = ""                         # QQ 号
+name = "主人"                   # 她在提示词和记忆里怎么称呼你
+chat_name = ""                  # MaiBot 日志里你的昵称（健康检查用），不填就用 name
+
+[bot]                           # 她
+qq = ""                         # 机器人 QQ 号（用小号）
+name = "伊蕾娜"
+persona = "persona/elaina/persona.toml"
+persona_brief = "性子像《魔女之旅》的伊蕾娜（聪明、嘴上不饶人、爱钱会算账）"
+
+[keys]
+deepseek = ""                   # https://platform.deepseek.com ：回复、规划、看图、听语音、联网搜索
+bailian = ""                    # 阿里云百炼：备用模型、记忆向量、听歌看视频
+breeze = ""                     # 可选，BreezeBlue 语音合成；不填就没有语音
+breeze_voice_id = ""            # 你自己在 Breeze 设计的音色
+
+[budget]
+monthly_yuan = 30               # 超过会逐级少做花钱的事，到顶只剩聊天
+
+[features]
+local_tasks = false             # 让她给你电脑派活（需要 worker/ 和一份 DSH，见 docs/local-tasks.md）
+proxy_url = ""                  # 只有访问不到 Breeze 之类的外网服务时才填，比如 http://mihomo:7890

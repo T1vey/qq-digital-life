@@ -1,0 +1,44 @@
+# 各任务用哪个模型（名字对应 config/model_catalog.toml）。sequential：用第一个，失败了同一次请求里换下一个。
+[model_task_config.planner]
+model_list = ["deepseek-flash-think", "deepseek-flash-nonthink", "qwen3.7-flash-nonthink"]
+selection_strategy = "sequential"
+hard_timeout = 25.0
+
+[model_task_config.replyer]
+model_list = ["deepseek-flash-nonthink", "qwen3.7-plus-nonthink"]
+selection_strategy = "sequential"
+hard_timeout = 60.0
+
+[model_task_config.vlm]
+model_list = ["deepseek-flash-vision", "qwen3.7-flash-nonthink"]
+selection_strategy = "sequential"
+hard_timeout = 60.0
+
+[model_task_config.utils]
+model_list = ["deepseek-flash-nonthink", "qwen3.7-flash-nonthink"]
+selection_strategy = "sequential"
+
+[model_task_config.fast_model]
+model_list = ["deepseek-flash-nonthink", "qwen3.7-flash-nonthink"]
+selection_strategy = "sequential"
+
+[model_task_config.learner]
+model_list = ["deepseek-flash-nonthink", "qwen3.7-flash-nonthink"]
+selection_strategy = "sequential"
+
+[model_task_config.memory]
+model_list = ["deepseek-flash-nonthink", "qwen3.7-flash-nonthink"]
+selection_strategy = "sequential"
+
+[model_task_config.embedding]
+model_list = ["qwen3.7-text-embedding"]     # 换嵌入模型要重建向量库
+
+[model_task_config.voice]
+model_list = ["deepseek-asr"]
+
+[model_task_config.tts]
+model_list = ["tts-voice"]                  # 没填 Breeze key 时 setup.py 会清空
+hard_timeout = 45.0
+
+[model_task_config.web_search]
+model_list = ["deepseek"]

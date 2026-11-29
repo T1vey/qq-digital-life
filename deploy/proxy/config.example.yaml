@@ -1,0 +1,21 @@
+# 可选。复制到 runtime/proxy/config.yaml，填你自己的订阅（订阅地址当密钥看待）。
+# 然后在 config/local.toml 里设 proxy_url = "http://mihomo:7890"，重新 init / apply，
+# 并用 docker compose --profile proxy up -d 启动。
+mixed-port: 7890
+allow-lan: true
+mode: rule
+proxy-providers:
+  mine:
+    type: http
+    url: "<你的订阅地址>"
+    path: ./providers/mine.yaml
+    interval: 86400
+proxy-groups:
+  - name: auto
+    type: url-test
+    use: [mine]
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+rules:
+  - DOMAIN-SUFFIX,breeze.blue,auto
+  - MATCH,DIRECT

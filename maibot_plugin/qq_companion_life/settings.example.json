@@ -1,0 +1,16 @@
+{
+ "owner_session": "<主人私聊的 session_id，scripts/ids.py 算>",
+ "owner_qq": "<主人 QQ 号>",
+ "owner_person_id": "<主人的 person_id，scripts/ids.py 算>",
+ "bot_user_id": "<她的 QQ 号>",
+ "bot_id": "<MaiBot 实例 id>",
+ "memory_chat_id": "<一般等于 owner_session>",
+ "owner_name": "主人",
+ "bot_name": "伊蕾娜",
+ "persona_brief": "性子像《魔女之旅》的伊蕾娜（聪明、嘴上不饶人、爱钱会算账）",
+ "monthly_budget_yuan": 30,
+ "proxy": "",
+ "rules": {"active_start": "00:00", "active_end": "24:00"},
+ "homework_rules": {},
+ "followup_rules": {}
+}

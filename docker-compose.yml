@@ -1,0 +1,81 @@
+# qq-digital-life。默认不向公网开任何端口：WebUI 只绑在服务器 127.0.0.1，用 SSH 转发打开。
+# 先跑 scripts/setup.py init 生成 runtime/ 下的口令和配置。镜像固定在实测过的版本。
+name: qq-digital-life
+networks:
+  companion: {}
+services:
+  # QQ 协议端（OneBot v11）。不要走代理（境外出口登录会触发风控）。WebUI: 127.0.0.1:6099
+  napcat:
+    image: mlikiowa/napcat-docker@sha256:696e9574a0f6fb2f86cbecba8a32048f2a5823117dc9b13c6c02637ad890fa8b
+    restart: unless-stopped
+    environment:
+      NAPCAT_UID: "0"
+      NAPCAT_GID: "0"
+      TZ: Asia/Shanghai
+    volumes:
+      - ./runtime/napcat/qq:/app/.config/QQ
+      - ./runtime/napcat/config:/app/napcat/config
+      - ./runtime/task_files:/task_files:ro
+    ports:
+      - "127.0.0.1:6099:6099"
+    networks: [companion]
+    mem_limit: 1536m
+
+  # MaiBot 1.4.8（聊天、记忆、插件）。WebUI: 127.0.0.1:18001
+  maibot:
+    image: sengokucola/maibot@sha256:06472af26f187199de38f7dac9f1d1062609a0f40ce83763ab4476a63f4a9e73
+    restart: unless-stopped
+    stop_grace_period: 90s
+    environment:
+      TZ: Asia/Shanghai
+      MAIBOT_LEGACY_0X_UPGRADE_CONFIRMED: "1"
+      HTTP_HOST: 0.0.0.0
+      HTTP_PROXY: ${OUTBOUND_PROXY:-}
+      HTTPS_PROXY: ${OUTBOUND_PROXY:-}
+      NO_PROXY: napcat,mihomo,gateway,localhost,127.0.0.1,.deepseek.com,.aliyuncs.com,.bilibili.com,.bilivideo.com,.163.com
+    volumes:
+      - ./runtime/maibot/config:/MaiMBot/config
+      - ./runtime/maibot/data:/MaiMBot/data
+      - ./runtime/maibot/plugin-data:/MaiMBot/data/plugins
+      - ./runtime/maibot/data/emoji:/data/emoji
+      - ./runtime/maibot/data/plugins:/MaiMBot/plugins
+      - ./runtime/maibot/data/logs:/MaiMBot/logs
+      - ./runtime/maibot/depends-data:/MaiMBot/depends-data
+      - ./runtime/maibot/host:/MaiMBot/host
+      - ./runtime/maibot/bots:/MaiMBot/bots
+    ports:
+      - "127.0.0.1:18001:8001"
+    networks: [companion]
+    depends_on: [napcat]
+    mem_limit: 1536m
+
+  # 网关：通知箱、掉线提醒、读链接中转、给本地电脑派活。端口只在服务器回环上。
+  gateway:
+    build:
+      context: .
+      dockerfile: deploy/gateway.Dockerfile
+      args:
+        PIP_INDEX: ${PIP_INDEX:-https://pypi.org/simple}
+    image: qq-digital-life-gateway:local
+    restart: unless-stopped
+    env_file:
+      - ./runtime/secrets/gateway.env
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - ./runtime/gateway/data:/data
+      - ./runtime/task_files:/task_files
+    ports:
+      - "127.0.0.1:8787:8787"
+    networks: [companion]
+    mem_limit: 256m
+
+  # 可选代理（docker compose --profile proxy up -d）：只有访问不到外网语音服务时才需要。见 deploy/proxy/。
+  mihomo:
+    profiles: [proxy]
+    image: metacubex/mihomo@sha256:4c2495d705f152897a58eac410350f243835fd01ce2fe44949a571faa824d532
+    restart: unless-stopped
+    volumes:
+      - ./runtime/proxy/config.yaml:/root/.config/mihomo/config.yaml:ro
+    networks: [companion]
+    mem_limit: 256m

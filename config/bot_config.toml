@@ -1,0 +1,28 @@
+# 相对 MaiBot 默认配置改过的非人设项。scripts/setup.py apply 只覆盖这里列出的键，其余保持你实例里的原样。
+[a_memorix.plugin]
+enabled = true                              # 长期记忆
+
+[a_memorix.integration]
+enable_person_profile_query_tool = false    # 人物画像每轮自动注入，不用单独查
+heuristic_memory_recall_enabled = true
+
+[bot]
+platform = "qq"
+
+[chat.reply_timing]
+talk_value = 0.3                            # 群里主动看消息的概率；0 是硬静音（被 @ 也不回）
+
+[expression]
+learning_list = [
+  { platform = "", item_id = "", type = "group", use = true, learn = true },
+  { platform = "", item_id = "", type = "private", use = true, learn = true },
+]
+
+[response_splitter]
+enable_overflow_return_all = true
+max_length = 1500
+max_sentence_num = 60
+max_split_num = 2
+
+[voice]
+enable_asr = true                           # 听语音

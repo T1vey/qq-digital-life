@@ -1,0 +1,18 @@
+# 复制成 worker.toml。token 走环境变量 GATEWAY_WORKER_TOKEN（run-worker.ps1 从 %USERPROFILE%\.qq-digital-life\worker-token 读）。
+# 顶层键必须写在 [workspaces] 表前面。
+gateway_url = "http://127.0.0.1:18787"      # SSH 隧道到网关的本地端（~/.ssh/config 里的 Host qqtunnel）
+worker_id = "local-pc-main"
+
+# DSH（DeepSeek Harness）的一份干净安装。缺少下面这些权限参数时 Worker 拒绝启动。
+dsh_command = ['C:\path\to\node.exe', 'C:\path\to\dsh-runtime\node_modules\@deepseek-ai\dsh\lib\bin.js', "--profile", "qq-headless", "--permission-mode", "qq-worker", "--approval-policy", "never"]
+
+heartbeat_sec = 15
+poll_wait_sec = 20
+max_timeout_sec = 600
+
+# 可选：用你自己电脑 Chrome 里的 opencli 帮云端读链接。不填就不接读链接的活。只会跑 worker/links.py 里的只读命令。
+# opencli_command = ['C:\path\to\node.exe', 'C:\path\to\@jackwener\opencli\dist\src\main.js']
+
+# 任务只能点名这里的别名，每个别名对应固定目录。
+[workspaces]
+default = 'C:\path\to\a\sandbox\folder'

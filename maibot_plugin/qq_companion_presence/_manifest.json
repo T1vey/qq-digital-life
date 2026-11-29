@@ -1,0 +1,34 @@
+{
+  "manifest_version": 2,
+  "id": "local.qq-companion-presence",
+  "version": "0.1.0",
+  "name": "伊蕾娜的在线感",
+  "description": "私聊里的已读和正在输入，以及给消息贴表情",
+  "author": {
+    "name": "qq-companion",
+    "url": "https://github.com/T1vey/qq-digital-life"
+  },
+  "license": "GPL-3.0-or-later",
+  "urls": {
+    "repository": "https://github.com/T1vey/qq-digital-life"
+  },
+  "host_application": {
+    "min_version": "1.4.0",
+    "max_version": "1.4.99"
+  },
+  "sdk": {
+    "min_version": "2.20.0",
+    "max_version": "2.99.99"
+  },
+  "dependencies": [],
+  "capabilities": [
+    "message.get_by_time_in_chat",
+    "api.call"
+  ],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": [
+      "zh-CN"
+    ]
+  }
+}

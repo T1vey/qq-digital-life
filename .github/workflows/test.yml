@@ -1,0 +1,16 @@
+name: test
+on: [push, pull_request]
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --frozen pytest -q
+      - name: setup.py init with dummy keys, then validate compose
+        run: |
+          cp config/local.example.toml config/local.toml
+          sed -i -e '0,/^qq = ""/s//qq = "10001"/' -e '0,/^qq = ""/s//qq = "20002"/' \
+                 -e 's/^deepseek = ""/deepseek = "x"/' -e 's/^bailian = ""/bailian = "x"/' config/local.toml
+          uv run --frozen --with tomlkit python scripts/setup.py init
+          docker compose config -q
