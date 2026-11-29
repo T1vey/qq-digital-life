@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.png" alt="qq-digital-life：住在你 QQ 里的数字生命" width="100%">
+</p>
+
 # qq-digital-life
 
 **住在你 QQ 里的数字生命。** 她全天在线，有自己的日程和脾气：替你听歌、看视频、上网查资料，记你交代的事，慢慢攒出对你的印象，偶尔主动找你。
